@@ -1,0 +1,201 @@
+{
+ "checkedAt": "2026-12-23",
+ "appliedToProduction": false,
+ "replace": [
+  {
+   "id": 347,
+   "company": "SAP",
+   "title": "Associate AI-Driven Platform Engineer for SAP HANA Cloud SQL Optimizer",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/404234",
+   "companyApplicationUrl": "https://jobs.sap.com/en/jobs/744000167587939/associate-ai-driven-platform-engineer-for-sap-hana-cloud-sql-optimizer/"
+  },
+  {
+   "id": 348,
+   "company": "SAP",
+   "title": "HANA Cloud Control Plane Platform Engineering Specialist",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/404233",
+   "companyApplicationUrl": "https://jobs.sap.com/en/jobs/744000167591430/hana-cloud-control-plane-platform-engineering-specialist/"
+  },
+  {
+   "id": 356,
+   "company": "비바리퍼블리카",
+   "title": "IDC Infrastructure Engineer (System)",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/403951",
+   "companyApplicationUrl": "https://toss.im/career/job-detail?gh_jid=8231416003"
+  },
+  {
+   "id": 358,
+   "company": "비바리퍼블리카",
+   "title": "IDC Infrastructure Engineer (Network)",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/403950",
+   "companyApplicationUrl": "https://toss.im/career/job-detail?gh_jid=8231415003"
+  },
+  {
+   "id": 361,
+   "company": "에이에스엠엘(ASML)",
+   "title": "Principle Software Engineer",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/403727",
+   "companyApplicationUrl": "https://www.asml.com/en/careers/find-your-job/principle-software-engineer-j00359077"
+  },
+  {
+   "id": 367,
+   "company": "SIEMENS(지멘스)",
+   "title": "Field Application Engineer-HAV",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/403789",
+   "companyApplicationUrl": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/514992"
+  },
+  {
+   "id": 369,
+   "company": "아마존",
+   "title": "Cloud Support Engineer - Windows",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/403708",
+   "companyApplicationUrl": "https://www.amazon.jobs/en/jobs/10629573/cloud-support-engineer-windows"
+  },
+  {
+   "id": 384,
+   "company": "아마존",
+   "title": "Datacenter Network Cable Install Technician, Infrastructure Delivery",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/403544",
+   "companyApplicationUrl": "https://www.amazon.jobs/en/jobs/10629062/datacenter-network-cable-install-technician-infrastructure-delivery"
+  },
+  {
+   "id": 419,
+   "company": "현대오토에버",
+   "title": "[EnIT] 그룹웨어(오토웨이) 포탈 개발/운영",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/402412",
+   "companyApplicationUrl": "https://career.hyundai-autoever.com/ko/o/247840"
+  },
+  {
+   "id": 423,
+   "company": "쿠팡",
+   "title": "[쿠팡] 백엔드 개발자 (Developer Experience)",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/402424",
+   "companyApplicationUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8146685"
+  },
+  {
+   "id": 425,
+   "company": "쿠팡",
+   "title": "[쿠팡] 백엔드 개발자 (Cloud Infrastructure Automation)",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/402425",
+   "companyApplicationUrl": "https://www.coupang.jobs/en/jobs/?gh_jid=8107804"
+  }
+ ],
+ "notFound": [
+  {
+   "id": 355,
+   "company": "애브포인트코리아",
+   "title": "Technical Solutions Engineer",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/404114"
+  },
+  {
+   "id": 357,
+   "company": "LG유플러스",
+   "title": "[CTO] SRE",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/403890"
+  },
+  {
+   "id": 359,
+   "company": "LG유플러스",
+   "title": "[CTO] DevOps Engineer",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/403893"
+  },
+  {
+   "id": 376,
+   "company": "나인투원",
+   "title": "[쏘카일레클] 모바일 앱 개발자 (5년 이상)",
+   "currentApplicationUrl": "https://career.rememberapp.co.kr/job/posting/360661"
+  },
+  {
+   "id": 382,
+   "company": "콘텐츠웨이브",
+   "title": "Backend 개발자",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/402925"
+  },
+  {
+   "id": 383,
+   "company": "SK(주) AX",
+   "title": "반도체 R&D 시스템 아키텍처 설계·기술 리딩 전문가 채용",
+   "currentApplicationUrl": "https://www.catch.co.kr/NCS/RecruitInfoDetails/586594"
+  },
+  {
+   "id": 396,
+   "company": "김앤장 법률사무소",
+   "title": "[채용공고] IT 부문 (개발, IT 운영, IT 지원, 정보보안) 수시 채용",
+   "currentApplicationUrl": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612140004687"
+  },
+  {
+   "id": 437,
+   "company": "라포랩스",
+   "title": "Software Engineer (Backend)",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/401799"
+  },
+  {
+   "id": 446,
+   "company": "G마켓",
+   "title": "Backend Engineer",
+   "currentApplicationUrl": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612040000021"
+  },
+  {
+   "id": 447,
+   "company": "엔도로보틱스",
+   "title": "IT 인프라·보안 리드",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/400500"
+  },
+  {
+   "id": 448,
+   "company": "부릉",
+   "title": "인프라·보안 운영 담당자 (신입~5년)",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/401035"
+  },
+  {
+   "id": 449,
+   "company": "모젯",
+   "title": "백엔드 개발자",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/400623"
+  },
+  {
+   "id": 452,
+   "company": "힐링페이퍼",
+   "title": "[강남언니] Android 개발 인턴 (체험형)",
+   "currentApplicationUrl": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612020003718"
+  },
+  {
+   "id": 456,
+   "company": "레브잇",
+   "title": "[주식회사 레브잇] [쇼포트] Product Engineer Internship (AI & Data)",
+   "currentApplicationUrl": "https://linkareer.com/activity/341409"
+  }
+ ],
+ "closed": [
+  {
+   "id": 404,
+   "company": "코스트코코리아",
+   "title": "[본사] I.S.(전산팀) Infra. Engineer 채용공고",
+   "currentApplicationUrl": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612110000011"
+  },
+  {
+   "id": 406,
+   "company": "코스트코코리아",
+   "title": "[본사] I.S.(전산팀) Infra. Analyst 채용공고",
+   "currentApplicationUrl": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612110000012"
+  },
+  {
+   "id": 424,
+   "company": "SK",
+   "title": "[SK innovation] AI/DT Engineer",
+   "currentApplicationUrl": "https://www.wanted.co.kr/wd/402452"
+  },
+  {
+   "id": 432,
+   "company": "뱅크웨어글로벌",
+   "title": "[27년 상반기 대졸신입 수시채용] 금융SW 제품개발자",
+   "currentApplicationUrl": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612080002004"
+  },
+  {
+   "id": 454,
+   "company": "한국신용데이터",
+   "title": "[탐색플랫폼실]Product Engineer",
+   "currentApplicationUrl": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55621810"
+  }
+ ]
+}
