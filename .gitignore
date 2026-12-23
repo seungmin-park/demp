@@ -44,3 +44,9 @@ out/
 
 # Python verification bytecode is generated, not application source.
 __pycache__/
+
+# macOS folder metadata
+.DS_Store
+
+# Raw third-party postings and logos used for registration; the repository is public.
+docs/verification/production-postings-*/work/
