@@ -19,13 +19,37 @@ TDD는 절차 수행이 아니라 구현 전에 사용자에게 보장할 결과
 - 객체의 책임과 협력, 실행 흐름은 간단한 도식으로 설명한다.
 - 정적 분석으로 발견한 위험과 실제 실행으로 재현한 결과를 구분한다.
 
-## Phase별 브랜치와 worktree
+## 기본 전달 흐름
 
-- 각 Phase 작업은 별도의 `refactor/<작업을 설명하는 이름>` 브랜치와 worktree를 만들어 수행한다.
+기능 구현·버그 수정·리팩터링 요청의 완료 범위는 아래 끝까지다. 이 요청에는 브랜치 생성, commit, push, PR 생성, 자동 머지와 그 뒤에 이어지는 운영 배포가 이미 승인되어 있다. 단계마다 “커밋할까요?”, “PR 올릴까요?”라고 묻지 않고 이어서 진행한다. 사용자가 “로컬까지만”, “PR까지만”처럼 범위를 좁히면 그 범위를 따른다. 질문·조사·리뷰만 요청한 작업은 파일을 바꾸지 않는다.
+
+```text
+작은 기능 하나 정하기 → 브랜치·worktree → TDD 구현 → PR 전 `bash scripts/verify.sh` 1회
+  → /common-review → 지적 수정·재검증 → 보안 점검
+  → commit·push·PR → 자동 머지 예약 → MERGED·main CI·배포 확인 → 다음 기능
+```
+
+1. **작게 나눈다.** 따로 검증하고 머지할 수 있는 사용자 동작 하나가 PR 하나다. 요청에 기능이 여러 개면 구현 전에 PR 목록으로 나누고, 하나를 머지한 뒤 다음을 시작한다. 여러 기능을 모아 한 번에 PR로 올리지 않는다.
+2. **PR 전에 `/common-review`를 실행한다.** 전체 검증을 통과한 뒤 PR을 만들기 전에 실행하며 생략하지 않는다. 0단계는 모두 고치고, 1단계는 고치거나 보류 이유를 남기고, 2단계는 기록한다. 고친 뒤에는 관련 검증과 리뷰를 다시 하되 최대 3라운드다. 스킬 명령이 없는 도구(Codex 등)는 `~/.claude/skills/common-review/SKILL.md`를 읽고 같은 절차로 리뷰한다. 그 파일도 없으면 PR을 만들지 말고 사용자에게 알린다. 결과의 첫 줄(`공용 봇: 0단계 N · …`)을 PR 본문에 적는다.
+3. **머지 전에 보안을 점검한다.** main 머지는 운영 배포로 이어진다. 이번 변경 범위에 `security-audit` 스킬을 적용하고 발견한 문제를 고친다. 고친 코드에도 2번의 재검증과 재리뷰를 적용한 뒤 자동 머지를 예약한다.
+4. **자동 머지를 예약하고 결과를 확인한다.** 절차와 명령은 [CI·보호된 전달](docs/engineering/ci-and-delivery.md)을 따른다. 예약만 하고 끝내지 않고 `MERGED`, main CI, 그 merge SHA의 `DEMP backend CD` 결과까지 확인한다. 배포가 실패하거나 정리가 덜 끝나면 다음 기능으로 넘어가지 않고 사용자에게 알린다.
+
+`[사람 확인 필요]` 지적, 3라운드 뒤에도 남은 0단계, 운영 DB 변경처럼 되돌리기 어려운 일이 있으면 멈추고 사용자에게 묻는다.
+
+## 브라우저 테스트는 화면에 띄우지 않는다
+
+사용자는 같은 PC에서 다른 일을 하고 있다. 창이 뜨면 포커스를 빼앗긴다.
+
+- 모든 브라우저 실행은 headless다. Playwright `--headed`·`--ui`·`--debug`, `headless: false`, `open <URL>`, 보이는 cmux·Chrome 창을 쓰지 않는다. 화면 확인은 headless 스크린샷으로 한다.
+- 사용자가 **이번 작업에서** 화면을 보여 달라고 직접 말한 경우만 예외다. 과거 문서나 작업 기록의 headed·cmux 문구는 허락이 아니다.
+- E2E를 반복 실행하지 않는다. 백엔드 동작은 `./gradlew test --tests`와 HTTP 검증으로 확인하고, 화면까지 확인해야 할 때만 관련 흐름을 한 번 실행한다. 프런트 E2E의 실행 범위는 `../dempfrontend/AGENTS.md`를 따른다.
+
+## 기능별 브랜치와 worktree
+
+- 기능마다 별도의 `<feat|fix|refactor|docs>/<작업을 설명하는 이름>` 브랜치와 worktree를 만들어 수행한다.
 - 브랜치와 worktree 디렉터리 이름은 변경 목적과 내용을 드러내는 의미 있는 이름으로 짓는다. `refactor/phase0`, `refactor/phase1`처럼 단계 번호만으로 이름 짓지 않는다.
 - 예: 실행·테스트 기반 복원은 `refactor/build-and-test-foundation`, 데이터 보존·보안 경계 정리는 `refactor/data-preservation-and-security`로 이름 짓는다. worktree 디렉터리에도 같은 작업 이름을 사용한다.
-- 작업을 시작할 때 Phase, 브랜치 이름, worktree 경로를 함께 알리고 계획 문서에 기록한다.
-- 구현과 체크 요청은 commit 승인이 아니다. 명시적인 commit 요청이 없으면 변경을 미커밋 상태로 둔다.
+- 작업을 시작할 때 브랜치 이름과 worktree 경로를 알린다. 계획 문서가 있는 작업은 그 문서에도 기록한다.
 
 ## TDD: Red → Green → Refactor
 
@@ -121,6 +145,6 @@ View/Component ── 사용자 이벤트 ──► Store/상태 관리 ──�
 
 ## 에이전트 검증 진입점
 
-공용 전체 CI 검증은 Java 25의 `JAVA_HOME`을 지정한 `bash scripts/verify.sh`다. [CI·보호된 전달](docs/engineering/ci-and-delivery.md)에 따라 동작의 정확성은 동작 테스트로, 의존성과 변경 경로의 형태는 구조 검사로, 규칙의 적절한 소유 객체·이름·공개 계약은 리뷰로 확인한다. 핵심 suite 삭제·이름 변경에는 [필수 목록](docs/engineering/required-test-suites.json)과 대체 검증을 함께 리뷰한다. PR·머지까지 요청된 작업만 보호 설정 조회 후 정확한 head SHA의 native auto-merge를 신청하고 실제 머지·main CI를 확인한다. 일반 구현·체크 요청의 commit 규칙과 로컬 cmux 규칙은 유지한다.
+공용 전체 CI 검증은 Java 25의 `JAVA_HOME`을 지정한 `bash scripts/verify.sh`다. [CI·보호된 전달](docs/engineering/ci-and-delivery.md)에 따라 동작의 정확성은 동작 테스트로, 의존성과 변경 경로의 형태는 구조 검사로, 규칙의 적절한 소유 객체·이름·공개 계약은 리뷰로 확인한다. 핵심 suite 삭제·이름 변경에는 [필수 목록](docs/engineering/required-test-suites.json)과 대체 검증을 함께 리뷰한다. 전달은 위 [기본 전달 흐름](#기본-전달-흐름)을 따른다.
 
-[기능 지도](docs/engineering/feature-map.md) → [책임 경계](docs/engineering/architecture.md) → [검증 스킬](.agents/skills/verify-demp/SKILL.md) 순서로 반응 저장 기능의 관찰 가능한 경로를 확인한다. `python3 scripts/check_agent_contracts.py`는 반응 쓰기 소유권과 [공식 문서 기록](docs/engineering/official-docs.md)의 로컬 버전 일치를 CI에서 검사한다. 실제 Spring/H2 사용자 흐름은 위 cmux 규칙대로 검증한다. 형제 프런트 저장소에는 별도의 지침·검증 스킬이 있다.
+[기능 지도](docs/engineering/feature-map.md) → [책임 경계](docs/engineering/architecture.md) → [검증 스킬](.agents/skills/verify-demp/SKILL.md) 순서로 반응 저장 기능의 관찰 가능한 경로를 확인한다. `python3 scripts/check_agent_contracts.py`는 반응 쓰기 소유권과 [공식 문서 기록](docs/engineering/official-docs.md)의 로컬 버전 일치를 CI에서 검사한다. 실제 Spring/H2 사용자 흐름은 headless 브라우저로 검증한다. 형제 프런트 저장소에는 별도의 지침·검증 스킬이 있다.
