@@ -30,17 +30,17 @@ ArchUnit 1.5.1은 test scope다. DEMP의 concrete Service 협력은 허용하며
 
 ## PR와 자동 머지
 
-사용자가 PR·머지까지 요청한 작업에서 아래 절차를 적용한다. 일반 구현·체크 요청만으로 commit 권한을 확대하지 않는다. 새 무인 봇이나 예약 작업을 만들지 않는다.
+구현 요청은 [기본 전달 흐름](../../AGENTS.md#기본-전달-흐름)에 따라 아래 절차까지 이어서 진행한다. 새 무인 봇이나 예약 작업을 만들지 않는다.
 
-1. 의미 있는 `refactor/<목적>` 브랜치/worktree에서 변경·검증·diff·객체 책임과 호출부 리뷰를 완료한다.
+1. 의미 있는 `<feat|fix|refactor|docs>/<목적>` 브랜치/worktree에서 변경·검증을 마친 뒤 `/common-review`와 변경 범위의 보안 점검을 실행하고 지적을 처리한다.
 2. 기존 서명 설정을 유지해 commit/push하고 같은 head의 열린 PR을 갱신하거나 main 대상 PR을 생성한다. Codex 작업에 첨부한다.
 3. 실제 main 보호를 조회한다. PR 필수, GitHub Actions의 `DEMP verify` 필수, 최신 main 반영 필수, 관리자 동일 적용, 강제 push·브랜치 삭제 금지와 native auto-merge/squash 활성화를 확인한다.
 4. 정확한 head SHA에 `gh pr merge <번호> --auto --squash --match-head-commit <SHA>`를 적용한다. 보호를 확인하지 못하면 PR 단계에서 제한을 보고한다. `--admin`이나 main 직접 push로 우회하지 않는다.
-5. MERGED 상태와 merge SHA를 확인하고 그 SHA의 main CI까지 확인한다. 새 main과 충돌하면 통합 후 재검증한다. 신청이나 로컬 통과만으로 완료라 하지 않는다.
+5. MERGED 상태와 merge SHA를 확인하고 그 SHA의 main CI와 `DEMP backend CD` 결과까지 확인한다. 새 main과 충돌하면 통합 후 재검증한다. 신청이나 로컬 통과만으로 완료라 하지 않는다.
 
 혼자 개발하는 저장소는 필수 승인 인원 0명을 사용하며 CI와 책임 리뷰는 별개다. CI token은 `contents: read`, checkout credential은 보관하지 않는다. merge 권한을 소스 실행 job에 넣지 않는다. PR와 main push마다 경로 필터 없이 실행하고 같은 PR의 이전 실행만 취소한다. timeout 15분, 가능한 실패 XML·HTML·snippet·HTTP 결과와 서버 로그 보관 7일이다.
 
-로컬은 [현재 cmux 표시 규칙](../../AGENTS.md)을 따르고 연결이 없으면 실제 범위를 먼저 알린다. 원격 CI에는 로컬 화면 표시 규칙을 강제하지 않는다. [이번 계획과 실행 기록](../plans/ci-and-protected-delivery.md).
+로컬 브라우저 검증도 CI처럼 [headless](../../AGENTS.md#브라우저-테스트는-화면에-띄우지-않는다)로 실행한다. [이번 계획과 실행 기록](../plans/ci-and-protected-delivery.md).
 
 공식 근거: [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html), [GitHub 보호 브랜치 API](https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection), [native auto-merge](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-auto-merge-for-pull-requests-in-your-repository).
 

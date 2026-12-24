@@ -1,12 +1,12 @@
 # 기능 지도
 
-질문 조회수: 상세 진입/새로고침 → `recordViewAndGetDetail` → 원자 증가·commit → 응답/목록 재조회. 본인 조회 포함, 편집 `recordView=false`·목록·인증 실패·404 제외. 서비스 실제 commit/16건 동시 요청, MVC/REST Docs·보안 필터와 현재 cmux/Spring 사용자 흐름으로 검증한다.
+질문 조회수: 상세 진입/새로고침 → `recordViewAndGetDetail` → 원자 증가·commit → 응답/목록 재조회. 본인 조회 포함, 편집 `recordView=false`·목록·인증 실패·404 제외. 서비스 실제 commit/16건 동시 요청, MVC/REST Docs·보안 필터와 headless 브라우저/Spring 사용자 흐름으로 검증한다.
 
 공용 CI 경로와 검증 책임은 [CI·보호된 전달](ci-and-delivery.md)을 따른다. `bash scripts/verify.sh`는 기존 소유권 검사, 실제 전체 테스트와 구조 검사, 필수 XML, 생성 문서·JAR·인증 HTTP 일치, 방금 만든 JAR의 Spring/H2 저장·재조회 경로를 연결한다. 프런트 실제 브라우저 경로는 별도로 검증한다.
 
 | 기능 | 사용자 경로 | 저장 소유자 | 검증 |
 |---|---|---|---|
-| 질문·답변 반응 | 로그인 → 질문 상세 → 추천/비추천 → 새로고침 | `ContentReactionService` + DB | 아래 흐름, `./gradlew test --tests '*ContentReaction*'` 및 실제 cmux 브라우저 |
+| 질문·답변 반응 | 로그인 → 질문 상세 → 추천/비추천 → 새로고침 | `ContentReactionService` + DB | 아래 흐름, `./gradlew test --tests '*ContentReaction*'` 및 headless 브라우저 |
 | 답변 단건 생성·커서 조회 | 질문 상세 → 첫 20건 → 더 보기 → 작성·저장 | `AnswerService` + `AnswerRepository`; 반응은 기존 서비스 | `AnswerReadBudgetTest`·`AnswerPaginationTest`·MVC/REST Docs + 실제 Spring/MySQL 리허설 |
 | 고용 형태 | 관리자 등록/수정 → 신입·경력과 별도 선택 → 공개 목록/상세/관련 조회 | `Announcement` EMP 상태 규칙, Service 트랜잭션, DB nullable 값 | 입력 MVC·commit 재조회·REST Docs·legacy schema·실제 MySQL, [기록](../plans/separate-employment-type.md) |
 
@@ -28,7 +28,7 @@
 - 관찰: 선택 버튼 `aria-pressed=true`, 집계 1회 증감. 같은 요청은 멱등. `NONE` 취소 후 서버 재조회에서도 해제 상태.
 - 저장: `ContentReactionController`는 인증 주체의 ID를 전달한다. `ContentReactionService`가 대상 행을 잠그고 이전/다음 상태 차이를 계산해 반응 행과 집계를 한 트랜잭션에 저장한다. Repository는 저장 경계. 프런트 `useContentReaction`은 미확정 응답·화면 이동 시 UI 상태를 다룬다.
 - 실패: 미인증 401, 존재하지 않는 대상 404, 저장 실패 시 확정된 수치 보존/재시도, 화면 이동 뒤 늦은 응답 폐기.
-- 검증: `.agents/skills/verify-demp/SKILL.md`의 정확한 명령과 cmux 표면 확인 후 실행. unit/MVC 테스트는 HTTP 계약과 DB 저장을 검증하고, 실제 브라우저는 별도 범위다. 과거 실제 실행 근거 `docs/verification/persistent-content-reactions/t99-t101.md`; Phase16 재실행 결과는 `docs/verification/agent-verification-and-official-docs/README.md`에 기록.
+- 검증: `.agents/skills/verify-demp/SKILL.md`의 정확한 명령으로 실행. unit/MVC 테스트는 HTTP 계약과 DB 저장을 검증하고, 실제 브라우저는 별도 범위다. 과거 실제 실행 근거 `docs/verification/persistent-content-reactions/t99-t101.md`; Phase16 재실행 결과는 `docs/verification/agent-verification-and-official-docs/README.md`에 기록.
 
 ## 계정별 로그인 제한
 
@@ -40,7 +40,7 @@
 
 모집 상태는 DB 상태 전환이 아니라 `AnnouncementQueryRepository`의 한국 시각 Clock 조회 판정이다. 화면 시간 갱신과 목록 재조회는 프런트 책임이다. 미확인 초안, 불완전 공개 거절, 중복 409 후 보존, 월급의 연봉 검색 제외를 `AnnouncementDraftRecoveryTest`·Repository/MVC/REST Docs와 **공용 verify의 실제 HTTP/H2** `scripts/verify_announcement_contract.py`가 검증한다. 상세/목록 응답 계약과 권한·헤더·삭제 후 404도 여기서 검사한다. required-suite 삭제와 응답 필드 삭제/null 드리프트는 각각 XML 검사와 계약 validator probe가 거절한다.
 
-실제 cmux 등록·시간 경과는 [검증 스킬](../../.agents/skills/verify-demp/SKILL.md)의 공고 경로를 따르며, [작업 기록](../plans/real-posting-registration.md)에 코드·API·화면 검증 범위를 구분한다.
+headless 브라우저 등록·시간 경과는 [검증 스킬](../../.agents/skills/verify-demp/SKILL.md)의 공고 경로를 따르며, [작업 기록](../plans/real-posting-registration.md)에 코드·API·화면 검증 범위를 구분한다.
 
 ## 내 계정 관리
 
@@ -67,4 +67,4 @@
 
 소유자: AnnouncementBookmarkService의 인증 ID·트랜잭션, AnnouncementBookmark/UNIQUE의 회원별 저장, RecruitPeriod/DeadlineMode의 마감 규칙. 프런트 useAnnouncementBookmarks는 저장 상태·연타·응답 경쟁·인증 복귀, useSavedAnnouncements는 내 목록·페이지·해제 복구, API 모듈은 HTTP, Vue는 표현을 맡는다.
 
-검증: BookmarkHttpFlowTest의 실제 Spring/H2 HTTP·commit 재조회·동시성·회원 격리·비공개/삭제; RecruitmentDeadlineServiceTest의 validation·저장·모집 필터; AnnouncementBookmarkRestDocsTest의 MVC·인증·문서. 프런트 SavedAnnouncementsFeature/SavedAnnouncementList/useAnnouncementBookmarks/RecruitmentDeadlineMode 단위 및 saved-announcements.spec.js 개발/배포 fixture 브라우저. 실제 cmux 경로는 별도로 기록하며 테스트 파일 존재만으로 통과를 주장하지 않는다.
+검증: BookmarkHttpFlowTest의 실제 Spring/H2 HTTP·commit 재조회·동시성·회원 격리·비공개/삭제; RecruitmentDeadlineServiceTest의 validation·저장·모집 필터; AnnouncementBookmarkRestDocsTest의 MVC·인증·문서. 프런트 SavedAnnouncementsFeature/SavedAnnouncementList/useAnnouncementBookmarks/RecruitmentDeadlineMode 단위 및 saved-announcements.spec.js 개발/배포 fixture 브라우저. headless 브라우저 경로는 별도로 기록하며 테스트 파일 존재만으로 통과를 주장하지 않는다.

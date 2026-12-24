@@ -1,9 +1,11 @@
 ---
 name: verify-demp
-description: Verify DEMP backend reaction persistence, versioned official docs, and visible local user flow.
+description: Verify DEMP backend reaction persistence, versioned official docs, and headless local user flow.
 ---
 
 # Verify DEMP
+
+**Browser visibility:** run every browser step below headless and inspect it with assertions and screenshots. Show a window, cmux pane or Chrome only when the user asks to see it in the current task.
 
 For employment type changes, also follow [the storage and migration record](../../../docs/plans/separate-employment-type.md): verify all four enum values, unknown/null, independent recruitment audience, education clearing, response DTOs, legacy rows and missing-column startup refusal. Run the owned MySQL rehearsal only against isolated fixture databases; its result is not proof that production SQL was applied.
 
@@ -33,11 +35,11 @@ bash scripts/verify.sh
 
 Check `build/test-results/test` for nonzero test count, zero failures/errors/skips, and command exit 0. `build/docs/asciidoc/index.html` must exist. The focused service tests exercise committed state; MVC/REST Docs verify HTTP. `python3 scripts/check_agent_contracts.py --probe-violation` demonstrates the forbidden writer detection without leaving a file.
 
-## Visible local path
+## Local browser path
 
-For question view counts, enter detail and reload in the current cmux browser: each successful detail request adds one, including author views. Editing uses `recordView=false` and list GET remains pure. Confirm stored hits with a fresh pure detail/list API read; check concurrent service requests and authentication failure in the real DB tests. Record the backend JAR/source identity; frontend CI/CD success does not prove a backend deployment.
+For question view counts, enter detail and reload in a headless browser: each successful detail request adds one, including author views. Editing uses `recordView=false` and list GET remains pure. Confirm stored hits with a fresh pure detail/list API read; check concurrent service requests and authentication failure in the real DB tests. Record the backend JAR/source identity; frontend CI/CD success does not prove a backend deployment.
 
-The common verify also runs the existing loopback API script and committed reaction switch/cancel/requery against a fresh JAR, random port and isolated in-memory H2. It compares generated, packaged and authenticated served documentation. See [CI boundaries and delivery](../../../docs/engineering/ci-and-delivery.md). Check `build/verification/runtime.json`, `server.log`, `local-flow.log` and nonzero XML with zero failures/errors/skips. Read the current required-suite manifest rather than relying on a fixed historical count. This API check does not replace the visible browser path below. If cmux is unavailable, explain the actual terminal/API scope before running the common verify.
+The common verify also runs the existing loopback API script and committed reaction switch/cancel/requery against a fresh JAR, random port and isolated in-memory H2. It compares generated, packaged and authenticated served documentation. See [CI boundaries and delivery](../../../docs/engineering/ci-and-delivery.md). Check `build/verification/runtime.json`, `server.log`, `local-flow.log` and nonzero XML with zero failures/errors/skips. Read the current required-suite manifest rather than relying on a fixed historical count. This API check does not replace the browser path below.
 
 ## Announcement draft and recruitment contracts
 
@@ -47,15 +49,15 @@ The runtime owns an isolated H2 process and a generated JWT signing key. Its ext
 
 `AnnouncementDraftRecoveryTest` is required in the XML manifest. Removing its report must fail `check_test_reports`; a nonzero total alone is insufficient. MVC/REST Docs tests still use mocked services and are reported separately from this real HTTP/H2 flow.
 
-For visible acceptance, reuse the caller's cmux pane: admin creates a draft with missing fields, saves/reopens, attempts invalid publication, corrects and publishes. Confirm seconds, monthly pay, roles and reference links after fresh reads. In a separate synthetic record set a future start and near deadline: leave detail and OPEN-filtered list open; assert UPCOMING→OPEN→CLOSED and actual card entry/exit, with unchanged stored dates/manual flag during automatic transitions. Then test manual close/unclose explicitly. Browser badge timer is 1 second; list refresh is 30 seconds/visibility return, and failure preserves prior results. This verifies registered dates, not external employer changes. See [acceptance evidence](../../../docs/verification/real-posting-registration/improvements-20261013.md).
+For browser acceptance, use a headless browser: admin creates a draft with missing fields, saves/reopens, attempts invalid publication, corrects and publishes. Confirm seconds, monthly pay, roles and reference links after fresh reads. In a separate synthetic record set a future start and near deadline: leave detail and OPEN-filtered list open; assert UPCOMING→OPEN→CLOSED and actual card entry/exit, with unchanged stored dates/manual flag during automatic transitions. Then test manual close/unclose explicitly. Browser badge timer is 1 second; list refresh is 30 seconds/visibility return, and failure preserves prior results. This verifies registered dates, not external employer changes. See [acceptance evidence](../../../docs/verification/real-posting-registration/improvements-20261013.md).
 
-Use the caller's `CMUX_WORKSPACE_ID`, `CMUX_SURFACE_ID`, and `cmux identify --json`. Reuse the current workspace helper terminal or create exactly one pane to the caller's right (`--focus false`); target every send with `--workspace` and `--surface`. Run this backend worktree's `bootRun` or its freshly built `bootJar` with `SPRING_PROFILES_ACTIVE=local`, an isolated `jdbc:h2:mem:<unique>;MODE=MySQL;DB_CLOSE_DELAY=-1`, `PORT=18081`, and `AWS_EC2_METADATA_DISABLED=true`. Run the separate frontend worktree's Vite server in the helper terminal at port 5051 with `DEV_API_TARGET=http://127.0.0.1:18081`; configure the backend `APP_CORS_ALLOWED_ORIGINS=http://127.0.0.1:5051` if direct browser API calls need it. Confirm both process command lines/build paths and a ready HTTP response before using the browser. Do not treat another server's responding port as this worktree.
+Run this backend worktree's `bootRun` or its freshly built `bootJar` with `SPRING_PROFILES_ACTIVE=local`, an isolated `jdbc:h2:mem:<unique>;MODE=MySQL;DB_CLOSE_DELAY=-1`, `PORT=18081`, and `AWS_EC2_METADATA_DISABLED=true`. Run the separate frontend worktree's Vite server at port 5051 with `DEV_API_TARGET=http://127.0.0.1:18081`; configure the backend `APP_CORS_ALLOWED_ORIGINS=http://127.0.0.1:5051` if direct browser API calls need it. Confirm both process command lines/build paths and a ready HTTP response before using the browser. Do not treat another server's responding port as this worktree.
 
-In a browser surface in the **same caller workspace**, log in with local-only `local-member / password`, open `/questions/-1`, click question recommend and answer dislike, reload, assert counts and `aria-pressed`, switch/cancel question vote, reload and assert zero while answer vote remains. Distinguish this real Spring/H2 path from Playwright's API fixtures. Keep the visible pane; stop only processes started here if cleanup is needed. Record exact command, exit, DOM assertions, version/HEAD, and log/report paths.
+In a headless browser, log in with local-only `local-member / password`, open `/questions/-1`, click question recommend and answer dislike, reload, assert counts and `aria-pressed`, switch/cancel question vote, reload and assert zero while answer vote remains. Distinguish this real Spring/H2 path from Playwright's API fixtures. Stop only processes started here if cleanup is needed. Record exact command, exit, DOM assertions, version/HEAD, and log/report paths.
 
 ## Member self service
 
-Inspect `build/verification/member-contract.json` from the existing full verify: real register/login, own profile schema, nickname update/requery, attempted ID/role injection ignored, invalid update preservation, current password failure, byte limit, successful change and old-token rejection/new login. The isolated process owns and destroys all member fixtures. MemberAccountServiceTest verifies committed failure counts and shared lockout. In the caller cmux browser save/reload nickname, fail then correct current password, change password and sign in again. Never put passwords in draft storage; nickname drafts are per login ID. Review credentialVersion against the current DB principal, not token role claims. Apply additive SQL with backup/restore rehearsal before merge-triggered production CD.
+Inspect `build/verification/member-contract.json` from the existing full verify: real register/login, own profile schema, nickname update/requery, attempted ID/role injection ignored, invalid update preservation, current password failure, byte limit, successful change and old-token rejection/new login. The isolated process owns and destroys all member fixtures. MemberAccountServiceTest verifies committed failure counts and shared lockout. In a headless browser save/reload nickname, fail then correct current password, change password and sign in again. Never put passwords in draft storage; nickname drafts are per login ID. Review credentialVersion against the current DB principal, not token role claims. Apply additive SQL with backup/restore rehearsal before merge-triggered production CD.
 
 ## Technology CHECK compatibility
 
@@ -66,6 +68,6 @@ The same applies to JobPosition and `announcement.job_position`: keep `announcem
 
 ## Saved announcements and deadline modes
 
-Run the existing full verifier. In the caller cmux workspace, save from a filtered list while anonymous, follow registration/login and confirm the original query returns and the selected announcement is saved once. Reload, enter `/saved`, open detail, remove and reload. Confirm failed lookup/save/remove can retry without losing confirmed state; old account/page responses cannot overwrite the new context. A target beyond the first loaded page must still resume saving.
+Run the existing full verifier. In a headless browser, save from a filtered list while anonymous, follow registration/login and confirm the original query returns and the selected announcement is saved once. Reload, enter `/saved`, open detail, remove and reload. Confirm failed lookup/save/remove can retry without losing confirmed state; old account/page responses cannot overwrite the new context. A target beyond the first loaded page must still resume saving.
 
 Check an owned synthetic UNTIL_FILLED and ALWAYS_OPEN posting: null deadline, explicit label, OPEN after confirmed start; manual close overrides. FIXED requires exact date/time; UNKNOWN is not interpreted as ongoing and cannot be newly published. Verify migration SQL on an isolated schema; do not modify production. Backend and frontend fixture tests are separate from actual Spring persistence/browser evidence.
